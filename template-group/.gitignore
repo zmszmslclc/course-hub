@@ -1,0 +1,33 @@
+# 构建产物
+build/
+dist/
+out/
+*.o
+*.obj
+*.exe
+*.elf
+*.hex
+*.bin
+*.axf
+*.map
+*.lst
+
+# IDE / 工程
+.vscode/
+.idea/
+*.uvguix.*
+*.uvoptx
+*.uvprojx.bak
+DebugConfig/
+Listings/
+Objects/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时与日志
+*.log
+*.tmp
+~$*

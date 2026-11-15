@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>历史版本 · 课程作业平台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">课程作业平台</a>
+    <nav>
+      <a href="index.html">作业</a>
+      <a href="submit.html">提交入口</a>
+      <a href="archive.html" aria-current="page">历史版本</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero compact">
+      <p class="eyebrow">Archive</p>
+      <h1>历史版本</h1>
+      <p class="lead">每个作业版本独立归档。旧版要求与评分标准永久保留，学生提交须声明所用版本。</p>
+    </section>
+
+    <section>
+      <div id="archive-list" class="stack" aria-live="polite">加载中…</div>
+    </section>
+
+    <section class="notice">
+      <h2>版本规则</h2>
+      <ul>
+        <li>新作业从 <code>v1</code> 开始；要求、文档要求、评分标准、模板同版本绑定。</li>
+        <li>改版发布新 tag，旧版复制到 <code>versions/&lt;id&gt;-v&lt;n&gt;/</code>。</li>
+        <li>学生须在 PR 标题与 <code>SUBMISSION.md</code> 写明版本；旧版提交按旧标准处理。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Course Hub</span>
+    <span>历史版本只读</span>
+  </footer>
+
+  <script type="module">
+    const list = document.getElementById('archive-list');
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    (async () => {
+      try {
+        const res = await fetch('data/versions.json', { cache: 'no-store' });
+        const data = await res.json();
+        const groups = (data.assignments || []).map((item) => {
+          const rows = (item.versions || []).map((v) => `
+            <tr>
+              <td><code>${escapeHtml(v.tag)}</code></td>
+              <td>${escapeHtml(v.date || '')}</td>
+              <td>${escapeHtml(v.status || '')}</td>
+              <td>${escapeHtml(v.changes || '')}</td>
+            </tr>`).join('');
+          return `
+            <article class="panel">
+              <h2>${escapeHtml(item.id)} <span class="muted">当前 ${escapeHtml(item.latest || '')}</span></h2>
+              <table class="table">
+                <thead><tr><th>版本</th><th>日期</th><th>状态</th><th>变更</th></tr></thead>
+                <tbody>${rows || '<tr><td colspan="4" class="muted">暂无版本</td></tr>'}</tbody>
+              </table>
+            </article>`;
+        });
+        list.innerHTML = groups.join('') || '<p class="muted">暂无历史版本。</p>';
+      } catch (err) {
+        list.innerHTML = `<p class="message error">无法读取版本清单：${escapeHtml(err.message)}</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提交入口 · 课程作业平台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">课程作业平台</a>
+    <nav>
+      <a href="index.html">作业</a>
+      <a href="submit.html" aria-current="page">提交入口</a>
+      <a href="archive.html">历史版本</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <section class="hero compact">
+      <p class="eyebrow">Submission Gate</p>
+      <h1>提交入口</h1>
+      <p class="lead">输入课程公布的固定口令以查看提交说明。口令仅用于控制入口开放，不是保密手段。</p>
+    </section>
+
+    <section id="gate-panel" class="panel" hidden>
+      <form id="gate-form" autocomplete="off">
+        <label for="password">口令</label>
+        <div class="input-row">
+          <input id="password" name="password" type="password" required minlength="1" placeholder="请输入课程口令">
+          <button class="button" type="submit">进入</button>
+        </div>
+        <p id="gate-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="closed-panel" class="panel" hidden>
+      <h2>尚未开放</h2>
+      <p id="closed-text">提交入口尚未开放，请等待课程通知。</p>
+    </section>
+
+    <section id="portal-panel" class="panel" hidden>
+      <h2>已进入提交入口</h2>
+      <p>请在<strong>私有组仓</strong>中完成提交，不要在本公开仓提 PR。</p>
+      <ol class="steps">
+        <li>接受教师发来的私有组仓邀请，<code>git clone</code> 到本地。</li>
+        <li>从 <code>main</code> 开分支：<code>feat/&lt;姓名&gt;-&lt;模块&gt;</code>。</li>
+        <li>在 <code>SUBMISSION.md</code> 写明版本、成员分工与自检结果。</li>
+        <li>向组仓 <code>main</code> 发起 PR，标题：<code>[&lt;版本&gt;] &lt;组号&gt; &lt;组名&gt;</code>。</li>
+        <li>组长审批、教师合并；教师合并后打 <code>submit/&lt;版本&gt;</code> tag。</li>
+      </ol>
+      <div class="hero-actions">
+        <a class="button" id="submission-doc" href="index.html">查看提交说明</a>
+        <button class="button ghost" type="button" id="lock-button">退出</button>
+      </div>
+      <p class="muted">截止时间以 PR 创建时间为准；迟交与改版规则见提交说明。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Course Hub</span>
+    <span>门禁只控制入口显示</span>
+  </footer>
+
+  <script type="module">
+    import { verify, sessionState, lock } from './assets/gate.js';
+
+    const gatePanel = document.getElementById('gate-panel');
+    const closedPanel = document.getElementById('closed-panel');
+    const portalPanel = document.getElementById('portal-panel');
+    const message = document.getElementById('gate-message');
+    const closedText = document.getElementById('closed-text');
+    const form = document.getElementById('gate-form');
+
+    function showPortal() {
+      gatePanel.hidden = true;
+      closedPanel.hidden = true;
+      portalPanel.hidden = false;
+      loadSubmissionLink();
+    }
+
+    function showGate(text) {
+      portalPanel.hidden = true;
+      closedPanel.hidden = true;
+      gatePanel.hidden = false;
+      message.textContent = text || '';
+      message.className = 'message';
+    }
+
+    function showClosed(text) {
+      gatePanel.hidden = true;
+      portalPanel.hidden = true;
+      closedPanel.hidden = false;
+      closedText.textContent = text || '提交入口尚未开放，请等待课程通知。';
+    }
+
+    async function loadSubmissionLink() {
+      try {
+        const res = await fetch('data/assignments.json', { cache: 'no-store' });
+        const items = await res.json();
+        const first = items.find(a => a.status !== 'archived') || items[0];
+        if (first) {
+          document.getElementById('submission-doc').href =
+            `view.html?id=${encodeURIComponent(first.id)}&doc=submission`;
+        }
+      } catch (err) {
+        /* 保持默认链接 */
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const password = document.getElementById('password').value;
+      message.textContent = '校验中…';
+      message.className = 'message';
+      try {
+        const result = await verify(password);
+        if (result.ok) {
+          document.getElementById('password').value = '';
+          showPortal();
+        } else if (result.reason === 'unconfigured') {
+          showClosed(result.gate.message || '提交入口尚未开放。');
+        } else {
+          message.textContent = '口令不正确，请重试。';
+          message.className = 'message error';
+        }
+      } catch (err) {
+        message.textContent = '校验失败：' + err.message;
+        message.className = 'message error';
+      }
+    });
+
+    document.getElementById('lock-button').addEventListener('click', () => {
+      lock();
+      showGate('已退出，请重新输入口令。');
+    });
+
+    (async () => {
+      try {
+        const state = await sessionState();
+        if (!state.gate.enabled || !state.gate.configured || !state.gate.hash) {
+          showClosed(state.gate.message);
+        } else if (state.unlocked) {
+          showPortal();
+        } else {
+          showGate('');
+        }
+      } catch (err) {
+        showGate('无法读取门禁配置：' + err.message);
+      }
+    })();
+  </script>
+</body>
+</html>

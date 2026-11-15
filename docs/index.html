@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课程作业发布平台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">课程作业平台</a>
+    <nav>
+      <a href="index.html" aria-current="page">作业</a>
+      <a href="submit.html">提交入口</a>
+      <a href="archive.html">历史版本</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Course Hub</p>
+      <h1>课程作业发布与提交</h1>
+      <p class="lead">项目要求、文档要求、评分标准与模板按作业版本发布；提交在私有组仓中以 PR 完成。</p>
+      <div class="hero-actions">
+        <a class="button" href="submit.html">进入提交入口</a>
+        <a class="button ghost" href="archive.html">查看历史版本</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>作业列表</h2>
+        <span class="muted" id="version-hint"></span>
+      </div>
+      <div id="assignment-list" class="grid" aria-live="polite">加载中…</div>
+    </section>
+
+    <section class="notice">
+      <h2>使用说明</h2>
+      <ul>
+        <li>公开页面只放要求与模板，不放学生作业、名单与成绩。</li>
+        <li>提交入口口令只用于控制开放窗口，不是保密手段。</li>
+        <li>截止时间以组仓 PR 的创建时间为准。</li>
+        <li>每个作业版本独立，学生须在 PR 标题与 <code>SUBMISSION.md</code> 双写版本号。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Course Hub</span>
+    <span>按作业版本迭代</span>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "a01",
+    "title": "作业一 · 项目要求与文档模板（示例）",
+    "status": "示例",
+    "latest": "a01-v1",
+    "due": "待定",
+    "summary": "用于验证平台流程的示例作业。发布真实作业时复制 assignments/a01，替换标题、指标与截止时间，并登记新的作业 id。",
+    "docs": {
+      "requirements": "项目要求",
+      "document-requirements": "文档要求",
+      "rubric": "评分标准",
+      "submission": "提交说明"
+    }
+  }
+]

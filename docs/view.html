@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作业文档 · 课程作业平台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">课程作业平台</a>
+    <nav>
+      <a href="index.html">作业</a>
+      <a href="submit.html">提交入口</a>
+      <a href="archive.html">历史版本</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <nav class="breadcrumb">
+      <a href="index.html">作业列表</a>
+      <span>/</span>
+      <span id="crumb-title">文档</span>
+    </nav>
+
+    <div class="doc-nav" id="doc-nav"></div>
+
+    <article id="doc-body" class="markdown">
+      <p class="muted">加载中…</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Course Hub</span>
+    <span>文档随作业版本发布</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script type="module">
+    import { BASE } from './assets/app.js';
+
+    const LABELS = {
+      'requirements': '项目要求',
+      'document-requirements': '文档要求',
+      'rubric': '评分标准',
+      'submission': '提交说明',
+      'changelog': '版本差异'
+    };
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || 'a01';
+    const doc = params.get('doc') || 'requirements';
+    const body = document.getElementById('doc-body');
+    const nav = document.getElementById('doc-nav');
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    nav.innerHTML = Object.entries(LABELS).map(([key, label]) =>
+      `<a class="${key === doc ? 'active' : ''}" href="view.html?id=${encodeURIComponent(id)}&doc=${key}">${label}</a>`
+    ).join('');
+
+    document.getElementById('crumb-title').textContent = `${id} · ${LABELS[doc] || doc}`;
+    document.title = `${id} · ${LABELS[doc] || doc} · 课程作业平台`;
+
+    (async () => {
+      try {
+        const url = `${BASE}assignments/${encodeURIComponent(id)}/${encodeURIComponent(doc)}.md`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`无法读取 ${doc}.md（${res.status}）`);
+        const text = await res.text();
+        if (window.marked && typeof window.marked.parse === 'function') {
+          body.innerHTML = window.marked.parse(text);
+        } else {
+          body.innerHTML = `<pre class="raw">${escapeHtml(text)}</pre>`;
+        }
+      } catch (err) {
+        body.innerHTML = `<p class="message error">${escapeHtml(err.message)}</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

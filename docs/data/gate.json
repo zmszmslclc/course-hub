@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "configured": false,
+  "algo": "PBKDF2-SHA256",
+  "salt": "",
+  "iterations": 310000,
+  "hash": "",
+  "gateVersion": 1,
+  "message": "提交入口尚未开放，请等待课程通知"
+}
