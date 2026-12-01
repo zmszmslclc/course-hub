@@ -46,6 +46,9 @@ async function renderAssignments() {
         .filter(key => item.docs && item.docs[key] !== undefined)
         .map(key => docLink(item.id, key, item.docs[key] || DOC_LABELS[key]))
         .join('');
+      const special = item.id === 'car'
+        ? '<a href="car.html" style="font-weight:600">附加题主页 →</a>'
+        : '';
       return `
         <article class="card">
           <div class="card-top">
@@ -55,7 +58,7 @@ async function renderAssignments() {
           <h3>${escapeHtml(item.title || item.id)}</h3>
           <p>${escapeHtml(item.summary || '')}</p>
           <p class="meta">截止：${escapeHtml(item.due || '待定')}</p>
-          <div class="doc-links">${links}</div>
+          <div class="doc-links">${links}${special}</div>
         </article>`;
     }).join('');
   } catch (err) {
