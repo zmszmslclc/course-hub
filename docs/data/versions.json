@@ -1,14 +1,338 @@
 {
   "assignments": [
     {
-      "id": "a01",
-      "latest": "a01-v1",
+      "id": "t01",
+      "latest": "t01-v1",
       "versions": [
         {
-          "tag": "a01-v1",
-          "date": "2026-11-15",
-          "status": "示例",
-          "changes": "首个平台脚手架版本：四份作业文档、报告模板与组仓模板。"
+          "tag": "t01-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "latest": "t02-v1",
+      "versions": [
+        {
+          "tag": "t02-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "latest": "t03-v1",
+      "versions": [
+        {
+          "tag": "t03-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "latest": "t04-v1",
+      "versions": [
+        {
+          "tag": "t04-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "latest": "t05-v1",
+      "versions": [
+        {
+          "tag": "t05-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "latest": "t06-v1",
+      "versions": [
+        {
+          "tag": "t06-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "latest": "t07-v1",
+      "versions": [
+        {
+          "tag": "t07-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "latest": "t08-v1",
+      "versions": [
+        {
+          "tag": "t08-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "latest": "t09-v1",
+      "versions": [
+        {
+          "tag": "t09-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "latest": "t10-v1",
+      "versions": [
+        {
+          "tag": "t10-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "latest": "t11-v1",
+      "versions": [
+        {
+          "tag": "t11-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t12",
+      "latest": "t12-v1",
+      "versions": [
+        {
+          "tag": "t12-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t13",
+      "latest": "t13-v1",
+      "versions": [
+        {
+          "tag": "t13-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t14",
+      "latest": "t14-v1",
+      "versions": [
+        {
+          "tag": "t14-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t15",
+      "latest": "t15-v1",
+      "versions": [
+        {
+          "tag": "t15-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t16",
+      "latest": "t16-v1",
+      "versions": [
+        {
+          "tag": "t16-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t17",
+      "latest": "t17-v1",
+      "versions": [
+        {
+          "tag": "t17-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t18",
+      "latest": "t18-v1",
+      "versions": [
+        {
+          "tag": "t18-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t19",
+      "latest": "t19-v1",
+      "versions": [
+        {
+          "tag": "t19-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t20",
+      "latest": "t20-v1",
+      "versions": [
+        {
+          "tag": "t20-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t21",
+      "latest": "t21-v1",
+      "versions": [
+        {
+          "tag": "t21-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t22",
+      "latest": "t22-v1",
+      "versions": [
+        {
+          "tag": "t22-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t23",
+      "latest": "t23-v1",
+      "versions": [
+        {
+          "tag": "t23-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t24",
+      "latest": "t24-v1",
+      "versions": [
+        {
+          "tag": "t24-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t25",
+      "latest": "t25-v1",
+      "versions": [
+        {
+          "tag": "t25-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t26",
+      "latest": "t26-v1",
+      "versions": [
+        {
+          "tag": "t26-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "t27",
+      "latest": "t27-v1",
+      "versions": [
+        {
+          "tag": "t27-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "latest": "car-v1",
+      "versions": [
+        {
+          "tag": "car-v1",
+          "date": "2026-12-01",
+          "status": "已发布",
+          "changes": "首次发布：题目要求与评分标准。"
         }
       ]
     }

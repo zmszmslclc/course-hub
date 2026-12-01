@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>作业文档 · 课程作业平台</title>
+  <title>作业文档 · 单片机课程设计</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html">课程作业平台</a>
+    <a class="brand" href="index.html">单片机课程设计</a>
     <nav>
       <a href="index.html">作业</a>
       <a href="submit.html">提交入口</a>
@@ -48,7 +48,7 @@
     };
 
     const params = new URLSearchParams(location.search);
-    const id = params.get('id') || 'a01';
+    const id = params.get('id') || 't01';
     const doc = params.get('doc') || 'requirements';
     const body = document.getElementById('doc-body');
     const nav = document.getElementById('doc-nav');
@@ -59,12 +59,21 @@
       }[ch]));
     }
 
-    nav.innerHTML = Object.entries(LABELS).map(([key, label]) =>
-      `<a class="${key === doc ? 'active' : ''}" href="view.html?id=${encodeURIComponent(id)}&doc=${key}">${label}</a>`
-    ).join('');
+    (async () => {
+      let docs = LABELS;
+      try {
+        const r = await fetch(`${BASE}data/assignments.json`, { cache: 'no-store' });
+        const arr = await r.json();
+        const item = arr.find(x => x.id === id);
+        if (item && item.docs) docs = item.docs;
+      } catch (e) { /* 回退到全部标签 */ }
+      nav.innerHTML = Object.entries(docs).map(([key, label]) =>
+        `<a class="${key === doc ? 'active' : ''}" href="view.html?id=${encodeURIComponent(id)}&doc=${key}">${label}</a>`
+      ).join('');
+    })();
 
     document.getElementById('crumb-title').textContent = `${id} · ${LABELS[doc] || doc}`;
-    document.title = `${id} · ${LABELS[doc] || doc} · 课程作业平台`;
+    document.title = `${id} · ${LABELS[doc] || doc} · 单片机课程设计`;
 
     (async () => {
       try {

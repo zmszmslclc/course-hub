@@ -1,11 +1,335 @@
 [
   {
-    "id": "a01",
-    "title": "作业一 · 项目要求与文档模板（示例）",
-    "status": "示例",
-    "latest": "a01-v1",
-    "due": "待定",
-    "summary": "用于验证平台流程的示例作业。发布真实作业时复制 assignments/a01，替换标题、指标与截止时间，并登记新的作业 id。",
+    "id": "t01",
+    "title": "基于单片机的多功能数字电子时钟设计",
+    "status": "已发布",
+    "latest": "t01-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "A 测量与显示 · 入门 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t02",
+    "title": "基于单片机的电子琴设计",
+    "status": "已发布",
+    "latest": "t02-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "B 交互与娱乐 · 入门 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t03",
+    "title": "基于单片机的调光LED灯设计",
+    "status": "已发布",
+    "latest": "t03-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "B 交互与娱乐 · 入门 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t04",
+    "title": "基于单片机的超声波测距仪的设计",
+    "status": "已发布",
+    "latest": "t04-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "A 测量与显示 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t05",
+    "title": "基于单片机的数字温湿度测量系统设计",
+    "status": "已发布",
+    "latest": "t05-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "A 测量与显示 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t06",
+    "title": "基于单片机的电子秤设计",
+    "status": "已发布",
+    "latest": "t06-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "A 测量与显示 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t07",
+    "title": "基于单片机的直流电机调速系统设计",
+    "status": "已发布",
+    "latest": "t07-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "C 电机与执行 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t08",
+    "title": "基于单片机的智能交通灯设计",
+    "status": "已发布",
+    "latest": "t08-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "C 电机与执行 · 入门 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t09",
+    "title": "基于单片机的自动门设计",
+    "status": "已发布",
+    "latest": "t09-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "C 电机与执行 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t10",
+    "title": "基于单片机的电子密码锁设计",
+    "status": "已发布",
+    "latest": "t10-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "B 交互与娱乐 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t11",
+    "title": "基于单片机的窗帘自动控制系统设计",
+    "status": "已发布",
+    "latest": "t11-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "C 电机与执行 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t12",
+    "title": "基于单片机的智能鱼缸设计",
+    "status": "已发布",
+    "latest": "t12-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "D 环境与自控 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t13",
+    "title": "基于单片机的红外遥控风扇设计",
+    "status": "已发布",
+    "latest": "t13-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "B 交互与娱乐 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t14",
+    "title": "基于单片机的智能灌溉系统设计",
+    "status": "已发布",
+    "latest": "t14-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "D 环境与自控 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t15",
+    "title": "基于单片机的电子计步器设计",
+    "status": "已发布",
+    "latest": "t15-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "A 测量与显示 · 入门 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t16",
+    "title": "基于单片机的智能宠物喂食器设计",
+    "status": "已发布",
+    "latest": "t16-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "D 环境与自控 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t17",
+    "title": "基于单片机的防盗系统设计",
+    "status": "已发布",
+    "latest": "t17-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "E 安全与看护 · 综合 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t18",
+    "title": "基于单片机的智能衣柜设计",
+    "status": "已发布",
+    "latest": "t18-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "D 环境与自控 · 综合 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t19",
+    "title": "基于单片机的太阳能双轴追光系统设计",
+    "status": "已发布",
+    "latest": "t19-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "C 电机与执行 · 综合 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t20",
+    "title": "基于单片机的太阳能智能晾衣架设计",
+    "status": "已发布",
+    "latest": "t20-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "C 电机与执行 · 综合 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t21",
+    "title": "基于单片机的智能水杯设计",
+    "status": "已发布",
+    "latest": "t21-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "D 环境与自控 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t22",
+    "title": "基于单片机的六层电梯模型控制系统",
+    "status": "已发布",
+    "latest": "t22-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "C 电机与执行 · 综合 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t23",
+    "title": "基于单片机的简易数字电压表",
+    "status": "已发布",
+    "latest": "t23-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "F 仪器与信号 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t24",
+    "title": "基于单片机的简易函数信号发生器",
+    "status": "已发布",
+    "latest": "t24-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "F 仪器与信号 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t25",
+    "title": "基于单片机的数字频率计",
+    "status": "已发布",
+    "latest": "t25-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "F 仪器与信号 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t26",
+    "title": "基于单片机的教室智能照明控制系统设计",
+    "status": "已发布",
+    "latest": "t26-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "D 环境与自控 · 进阶 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "t27",
+    "title": "基于单片机的跌倒监测报警系统设计",
+    "status": "已发布",
+    "latest": "t27-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "E 安全与看护 · 综合 · 独立完成",
+    "docs": {
+      "requirements": "项目要求",
+      "rubric": "评分标准"
+    }
+  },
+  {
+    "id": "car",
+    "title": "附加题：循迹小车",
+    "status": "已发布",
+    "latest": "car-v1",
+    "due": "第 16 周（答辩）",
+    "summary": "综合 · 附加题 · 1—3 人合作 · 分数上升一档",
     "docs": {
       "requirements": "项目要求",
       "document-requirements": "文档要求",
